@@ -1,0 +1,8 @@
+objective of app
+length of short url
+
+--logic--
+have id for long url
+apply base62 encoding to the id ,it gives short alphanumeric string which can be used in the short url;
+
+---explain 3 layers of architecture---

@@ -1,0 +1,63 @@
+:root {
+  --paper: #eef1f0;
+  --ink: #16241f;
+  --muted: #5d6b66;
+  --line: #c9d3cf;
+  --accent: #0b6e5a;
+  --accent-ink: #ffffff;
+  --danger: #a3262a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101a17;
+    --ink: #e6efeb;
+    --muted: #8fa19a;
+    --line: #2c3d37;
+    --accent: #3fc3a4;
+    --accent-ink: #06231c;
+    --danger: #ff8a8d;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Charter, "Iowan Old Style", Georgia, serif;
+  line-height: 1.5;
+}
+.page { max-width: 44rem; margin: 0 auto; padding: 12vh 1.25rem 4rem; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.12; margin: 0 0 2rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1rem; font-weight: 600; color: var(--muted); margin: 2.5rem 0 .75rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.form { display: flex; gap: .5rem; flex-wrap: wrap; }
+input {
+  flex: 1 1 18rem; padding: .85rem 1rem; font: inherit; color: inherit;
+  background: transparent; border: 1.5px solid var(--line); border-radius: 6px;
+}
+input:focus-visible, button:focus-visible, .btn:focus-visible, a:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+button, .btn {
+  padding: .85rem 1.25rem; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+  background: var(--accent); color: var(--accent-ink); border: 1.5px solid var(--accent); border-radius: 6px;
+}
+button:disabled { opacity: .6; cursor: progress; }
+.btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+
+.error { color: var(--danger); margin-top: 1rem; }
+
+.result { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1.5px solid var(--ink); }
+.short { margin: 0; font-size: clamp(1.4rem, 6vw, 2.4rem); word-break: break-all; line-height: 1.2; }
+.host { color: var(--muted); }
+.code { font-weight: 700; color: var(--accent); }
+.long { margin: .5rem 0 1.25rem; color: var(--muted); font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.actions { display: flex; gap: .5rem; }
+
+.history ul { list-style: none; padding: 0; margin: 0; }
+.history li { display: flex; flex-direction: column; padding: .6rem 0; border-top: 1px solid var(--line); }
+.history a { color: var(--ink); }
+.history span { color: var(--muted); font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
